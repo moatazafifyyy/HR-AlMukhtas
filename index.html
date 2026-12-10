@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>HR AlMukhtas</title>
+<meta name="theme-color" content="#2f5b86">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="HR AlMukhtas">
+<style>
+  :root{--accent:#2f5b86}
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%}
+  body{font-family:"Segoe UI",Tahoma,system-ui,sans-serif;background:#f5f7f9;color:#1f2d3d;
+    display:flex;align-items:center;justify-content:center;padding:22px}
+  .box{background:#fff;border:1px solid #e3e9ef;border-radius:16px;padding:34px 28px;
+    max-width:380px;width:100%;text-align:center;box-shadow:0 2px 18px rgba(31,45,61,.07)}
+  .ic{width:74px;height:74px;border-radius:18px;margin:0 auto 16px;display:block}
+  h1{font-size:21px;margin:0 0 4px;color:#1f3854}
+  p.sub{margin:0 0 24px;font-size:13px;color:#7b8a9a}
+  a.go{display:block;background:var(--accent);color:#fff;text-decoration:none;
+    padding:13px;border-radius:9px;font-weight:600;font-size:15px}
+  a.go:hover{background:#264b70}
+  .hint{margin-top:18px;font-size:12px;color:#7b8a9a;line-height:1.7}
+  #inst{display:none;margin-top:12px;background:#fff;color:var(--accent);
+    border:1px solid #cdd7e1;padding:11px;border-radius:9px;font:inherit;font-weight:600;
+    cursor:pointer;width:100%}
+  iframe{display:none}
+</style>
+</head>
+<body>
+<div class="box">
+  <img src="icon-192.png" alt="HR AlMukhtas" class="ic">
+  <h1>HR AlMukhtas</h1>
+  <p class="sub">شركة المختص العالمية — الموارد البشرية</p>
+  <a class="go" id="go" href="APP_URL">فتح التطبيق</a>
+  <button id="inst">تثبيت على الشاشة الرئيسية</button>
+  <p class="hint">
+    لو التطبيق مافتحش، افتح الرابط من Google Chrome.<br>
+    الدخول بالبريد وكلمة المرور اللي استلمتها.
+  </p>
+</div>
+<script>
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function(){});
+  var dp = null;
+  window.addEventListener('beforeinstallprompt', function(e){
+    e.preventDefault(); dp = e; document.getElementById('inst').style.display = 'block';
+  });
+  document.getElementById('inst').onclick = function(){
+    if (!dp) return; dp.prompt(); dp = null; this.style.display = 'none';
+  };
+</script>
+</body>
+</html>
